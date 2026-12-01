@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://ceuykah5ln3h4"]
+
+[ext_resource type="Script" uid="uid://b2cgwairt2ic0" path="res://character_body_3d.gd" id="1_4e5bt"]
+[ext_resource type="Script" uid="uid://wa47cl8byi5" path="res://nivel.gd" id="1_cx4ix"]
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="2_gj0cs"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_ck3sb"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_cx4ix"]
+[ext_resource type="PackedScene" uid="uid://dd0aaj5vwdbxi" path="res://scena/modelos/torreta/torreta.tscn" id="5_ck3sb"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_38t12"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_4e5bt"]
+sky_material = SubResource("ProceduralSkyMaterial_38t12")
+
+[sub_resource type="Environment" id="Environment_ltgau"]
+background_mode = 2
+sky = SubResource("Sky_4e5bt")
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2bok1"]
+height = 4.7612305
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2bok1"]
+size = Vector3(1, 2.1065063, 1)
+
+[sub_resource type="Resource" id="Resource_35kqm"]
+script = ExtResource("4_cx4ix")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cx4ix"]
+radius = 45.453
+
+[sub_resource type="Animation" id="Animation_35kqm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Círculo_001:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(4.2628603, 3.0809102, 1.0795498)]
+}
+
+[sub_resource type="Animation" id="Animation_1y5k2"]
+resource_name = "animacion torreta arriba"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Círculo_001:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(4.2628603, 3.0809102, 1.0795498), Vector3(4.2628603, 11.340417, 9.816811)]
+}
+
+[sub_resource type="Animation" id="Animation_f8plh"]
+resource_name = "torreta abajo"
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pqm5q"]
+_data = {
+&"RESET": SubResource("Animation_35kqm"),
+&"animacion torreta arriba": SubResource("Animation_1y5k2"),
+&"torreta abajo": SubResource("Animation_f8plh")
+}
+
+[node name="Personaje" type="Node3D" unique_id=393938228 groups=["personaje"]]
+script = ExtResource("1_cx4ix")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=745794421]
+environment = SubResource("Environment_ltgau")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=306321541]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="CharacterBody3D" type="CharacterBody3D" parent="." unique_id=1934905721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.4351802)
+script = ExtResource("1_4e5bt")
+
+[node name="modelo personaje" type="MeshInstance3D" parent="CharacterBody3D" unique_id=415389191]
+transform = Transform3D(1, 0, 0, 0, 0.8197948, -0.5726574, 0, 0.5726574, 0.8197948, 1.2487961, 3.4234354, -0.046544075)
+mesh = SubResource("CapsuleMesh_2bok1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CharacterBody3D" unique_id=400646372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04550171, 0)
+shape = SubResource("BoxShape3D_2bok1")
+
+[node name="Area3D" type="Area3D" parent="CharacterBody3D" unique_id=1955946561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.4351802)
+
+[node name="Apariencia" type="Node" parent="." unique_id=1188381300]
+
+[node name="Commponente de movimiento" type="Node" parent="." unique_id=1411549298]
+
+[node name="Componente camara" type="Node" parent="." unique_id=2025241140]
+
+[node name="Camera3D" type="Camera3D" parent="Componente camara" unique_id=340376276]
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 0.8211491, 0.57071346, 0, -0.57071346, 0.8211491, 1.16, 5.7757134, 11.041329)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="Componente camara/Camera3D" unique_id=478371558]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("2_gj0cs")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=400294033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6443312, -1.5045953, 2.3145223)
+use_collision = true
+size = Vector3(15.216, 1.61, 16.769)
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1439421418 node_paths=PackedStringArray("follow_target")]
+transform = Transform3D(1, 0, 0, 0, 0.8211491, 0.57071346, 0, -0.57071346, 0.8211491, 1.16, 5.7757134, 11.041329)
+script = ExtResource("3_ck3sb")
+follow_mode = 6
+follow_target = NodePath("../CharacterBody3D")
+tween_resource = SubResource("Resource_35kqm")
+follow_offset = Vector3(1.16, 5.205, 6.785)
+vertical_rotation_offset = 0.6073745796940269
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+
+[node name="Círculo_001" parent="." unique_id=2094793467 instance=ExtResource("5_ck3sb")]
+transform = Transform3D(2.9007776e-09, -1.4503887e-09, -0.048666973, -0.048666973, 1.4503888e-09, -2.9007776e-09, 1.4503888e-09, 0.048666973, -1.4503886e-09, 4.2628603, 3.0809102, 1.0795498)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Círculo_001" unique_id=595619773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.76327, -2.737259, 3.2599945)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Círculo_001/StaticBody3D" unique_id=66640776]
+shape = SubResource("SphereShape3D_cx4ix")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1416080514]
+libraries/ = SubResource("AnimationLibrary_pqm5q")
+
+[connection signal="RECIBIODISPARO" from="CharacterBody3D" to="CharacterBody3D" method="_on_recibiodisparo"]
+[connection signal="body_entered" from="CharacterBody3D/Area3D" to="CharacterBody3D" method="_on_area_3d_body_entered"]
